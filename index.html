@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Stunt Challenge — Game Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --bg:#0a0a0f;
+  --surface:#13131a;
+  --surface2:#1c1c27;
+  --amber:#f5c842;
+  --orange:#ff6b35;
+  --green:#4ade80;
+  --red:#f87171;
+  --blue:#60a5fa;
+  --text:#f0f0f0;
+  --muted:#777;
+  --border:rgba(255,255,255,0.07);
+}
+
+html,body{
+  height:100%;
+  width:100%;
+  overflow:hidden;
+  background:var(--bg);
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+}
+
+/* ── CAROUSEL ── */
+.carousel{
+  width:100vw;
+  height:100vh;
+  position:relative;
+  overflow:hidden;
+}
+
+.cards-track{
+  display:flex;
+  height:100%;
+  transition:transform 0.45s cubic-bezier(0.77,0,0.18,1);
+}
+
+.card{
+  min-width:100vw;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:2rem 2.5rem 5rem;
+  position:relative;
+  overflow:hidden;
+}
+
+/* per-card accent stripe */
+.card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:4px;
+  background:var(--card-accent,var(--amber));
+}
+
+/* subtle noise grain */
+.card::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;
+  opacity:0.4;
+}
+
+.card-inner{
+  width:100%;
+  max-width:700px;
+  display:flex;
+  flex-direction:column;
+  gap:1.4rem;
+  z-index:1;
+}
+
+/* card number badge */
+.card-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:0.95rem;
+  letter-spacing:0.18em;
+  color:var(--muted);
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+}
+.card-num span{
+  display:inline-block;
+  width:24px;height:24px;
+  border-radius:50%;
+  background:var(--card-accent,var(--amber));
+  color:#0a0a0f;
+  font-size:0.8rem;
+  line-height:24px;
+  text-align:center;
+}
+
+/* icon zone */
+.icon-zone{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:160px;
+}
+
+/* headline */
+.headline{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3rem,8vw,5.5rem);
+  letter-spacing:0.04em;
+  line-height:0.95;
+  color:var(--card-accent,var(--amber));
+  text-shadow:0 0 40px color-mix(in srgb, var(--card-accent,var(--amber)) 30%, transparent);
+}
+
+/* rules block */
+.rules-block{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-left:3px solid var(--card-accent,var(--amber));
+  border-radius:10px;
+  padding:1rem 1.25rem;
+  display:flex;
+  flex-direction:column;
+  gap:0.6rem;
+}
+
+.rule-row{
+  display:flex;
+  align-items:flex-start;
+  gap:0.75rem;
+  font-size:1.05rem;
+  line-height:1.4;
+}
+.rule-icon{
+  font-size:1.2rem;
+  flex-shrink:0;
+  margin-top:1px;
+}
+.rule-text{color:var(--text);}
+.rule-text strong{color:var(--card-accent,var(--amber));font-weight:600;}
+
+/* prize banner */
+.prize-banner{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  background:var(--surface2);
+  border:1px solid rgba(245,200,66,0.2);
+  border-radius:12px;
+  padding:0.9rem 1.25rem;
+}
+.prize-left{
+  display:flex;
+  flex-direction:column;
+  gap:0.15rem;
+  flex:1;
+}
+.prize-label{
+  font-size:0.75rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.prize-text{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.5rem;
+  letter-spacing:0.05em;
+  color:var(--text);
+  line-height:1;
+}
+.prize-amount{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.8rem;
+  color:var(--amber);
+  line-height:1;
+  text-shadow:0 0 20px rgba(245,200,66,0.4);
+}
+
+/* ── NAVIGATION ── */
+.nav{
+  position:fixed;
+  bottom:0;left:0;right:0;
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:2rem;
+  background:linear-gradient(to top, rgba(10,10,15,0.98) 80%, transparent);
+  z-index:100;
+}
+
+.nav-arrow{
+  background:none;
+  border:1.5px solid var(--border);
+  border-radius:50%;
+  width:44px;height:44px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text);
+  cursor:pointer;
+  transition:border-color 0.15s,background 0.15s;
+  font-size:1.1rem;
+}
+.nav-arrow:hover{border-color:rgba(255,255,255,0.3);background:var(--surface);}
+.nav-arrow:disabled{opacity:0.2;cursor:default;}
+
+.dots{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.dot{
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--muted);
+  cursor:pointer;
+  transition:background 0.2s, transform 0.2s, width 0.2s;
+}
+.dot.active{
+  background:var(--amber);
+  width:24px;
+  border-radius:4px;
+}
+
+/* entrance animation */
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(18px);}
+  to{opacity:1;transform:none;}
+}
+.card-inner > *{
+  animation:cardIn 0.5s ease both;
+}
+.card-inner > *:nth-child(1){animation-delay:0.05s;}
+.card-inner > *:nth-child(2){animation-delay:0.12s;}
+.card-inner > *:nth-child(3){animation-delay:0.19s;}
+.card-inner > *:nth-child(4){animation-delay:0.26s;}
+.card-inner > *:nth-child(5){animation-delay:0.33s;}
+
+/* SVG icons */
+svg.stunt-icon{overflow:visible;}
+</style>
+</head>
+<body>
+
+<div class="carousel">
+  <div class="cards-track" id="track">
+
+    <!-- ══ CARD 1 — TOILET PAPER WRAP ══ -->
+    <div class="card" style="--card-accent:#f5c842;">
+      <div class="card-inner">
+        <div class="card-num"><span>1</span> STUNT 01 OF 04</div>
+
+        <div class="icon-zone">
+          <svg class="stunt-icon" width="260" height="140" viewBox="0 0 260 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- roll 1 -->
+            <ellipse cx="46" cy="70" rx="32" ry="32" fill="#1c1c27" stroke="#f5c842" stroke-width="2"/>
+            <ellipse cx="46" cy="70" rx="16" ry="16" fill="#13131a" stroke="#f5c842" stroke-width="1.5"/>
+            <ellipse cx="46" cy="70" rx="5" ry="5" fill="#f5c842"/>
+            <!-- paper strips unrolling -->
+            <path d="M78 58 Q110 40 140 55" stroke="#f5c842" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
+            <path d="M78 70 Q110 70 140 70" stroke="#f5c842" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M78 82 Q110 100 140 85" stroke="#f5c842" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
+            <!-- person (mummy) -->
+            <!-- body -->
+            <rect x="148" y="38" width="32" height="72" rx="6" fill="#1c1c27" stroke="#f5c842" stroke-width="1.5"/>
+            <!-- wrap strips on body -->
+            <line x1="148" y1="52" x2="180" y2="52" stroke="#f5c842" stroke-width="2" opacity="0.6"/>
+            <line x1="148" y1="62" x2="180" y2="62" stroke="#f5c842" stroke-width="2" opacity="0.9"/>
+            <line x1="148" y1="72" x2="180" y2="72" stroke="#f5c842" stroke-width="2" opacity="0.6"/>
+            <line x1="148" y1="82" x2="180" y2="82" stroke="#f5c842" stroke-width="2" opacity="0.9"/>
+            <line x1="148" y1="92" x2="180" y2="92" stroke="#f5c842" stroke-width="2" opacity="0.6"/>
+            <!-- head -->
+            <circle cx="164" cy="28" r="16" fill="#1c1c27" stroke="#f5c842" stroke-width="1.5"/>
+            <!-- wrap on head -->
+            <path d="M148 24 Q164 18 180 24" stroke="#f5c842" stroke-width="2" fill="none" opacity="0.8"/>
+            <path d="M149 30 Q164 35 179 30" stroke="#f5c842" stroke-width="2" fill="none" opacity="0.6"/>
+            <!-- eyes peeping -->
+            <circle cx="158" cy="27" r="2.5" fill="#f5c842"/>
+            <circle cx="170" cy="27" r="2.5" fill="#f5c842"/>
+            <!-- roll 2 on right -->
+            <ellipse cx="216" cy="70" rx="28" ry="28" fill="#1c1c27" stroke="#ff6b35" stroke-width="2"/>
+            <ellipse cx="216" cy="70" rx="13" ry="13" fill="#13131a" stroke="#ff6b35" stroke-width="1.5"/>
+            <ellipse cx="216" cy="70" rx="4" ry="4" fill="#ff6b35"/>
+            <!-- arrow from roll 2 -->
+            <path d="M188 62 Q196 55 188 70" stroke="#ff6b35" stroke-width="2.5" stroke-linecap="round" fill="none" stroke-dasharray="4 3"/>
+          </svg>
+        </div>
+
+        <div class="headline">WRAP THE TEAM!</div>
+
+        <div class="rules-block">
+          <div class="rule-row">
+            <span class="rule-icon">🧻</span>
+            <span class="rule-text"><strong>2 players</strong> wrap 1 person completely in toilet paper</span>
+          </div>
+          <div class="rule-row">
+            <span class="rule-icon">⏱️</span>
+            <span class="rule-text">Fastest <strong>full wrap</strong> wins the round</span>
+          </div>
+          <div class="rule-row">
+            <span class="rule-icon">🎯</span>
+            <span class="rule-text"><strong>Guessers predict</strong> the time taken to finish the wrap</span>
+          </div>
+        </div>
+
+        <div class="prize-banner">
+          <div class="prize-left">
+            <span class="prize-label">🏆 Closest guesser wins</span>
+            <span class="prize-text">The crowd takes the prize — not the player!</span>
+          </div>
+          <div class="prize-amount">₹100</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ CARD 2 — COUNTRY CHALLENGE ══ -->
+    <div class="card" style="--card-accent:#60a5fa;">
+      <div class="card-inner">
+        <div class="card-num"><span style="background:#60a5fa;">2</span> STUNT 02 OF 04</div>
+
+        <div class="icon-zone">
+          <svg class="stunt-icon" width="260" height="140" viewBox="0 0 260 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- globe -->
+            <circle cx="80" cy="70" r="50" fill="#13131a" stroke="#60a5fa" stroke-width="2"/>
+            <!-- latitude lines -->
+            <ellipse cx="80" cy="70" rx="50" ry="18" fill="none" stroke="#60a5fa" stroke-width="1" opacity="0.4"/>
+            <ellipse cx="80" cy="70" rx="50" ry="36" fill="none" stroke="#60a5fa" stroke-width="1" opacity="0.25"/>
+            <!-- longitude lines -->
+            <line x1="80" y1="20" x2="80" y2="120" stroke="#60a5fa" stroke-width="1" opacity="0.4"/>
+            <path d="M56 20 Q42 70 56 120" stroke="#60a5fa" stroke-width="1" opacity="0.3" fill="none"/>
+            <path d="M104 20 Q118 70 104 120" stroke="#60a5fa" stroke-width="1" opacity="0.3" fill="none"/>
+            <!-- highlight dot -->
+            <circle cx="68" cy="58" r="6" fill="#60a5fa" opacity="0.7"/>
+            <circle cx="92" cy="80" r="5" fill="#60a5fa" opacity="0.5"/>
+
+            <!-- spinning letter display -->
+            <rect x="148" y="18" width="92" height="92" rx="14" fill="#1c1c27" stroke="#60a5fa" stroke-width="2"/>
+            <!-- letter -->
+            <text x="194" y="84" font-family="'Bebas Neue',sans-serif" font-size="64" fill="#60a5fa" text-anchor="middle">S</text>
+            <!-- top shine line -->
+            <line x1="163" y1="30" x2="225" y2="30" stroke="#60a5fa" stroke-width="1" opacity="0.2"/>
+
+            <!-- arrow connect globe to box -->
+            <path d="M132 70 L145 70" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+            <defs>
+              <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#60a5fa"/>
+              </marker>
+            </defs>
+
+            <!-- timer arc below letter box -->
+            <path d="M160 122 A34 10 0 0 1 228 122" stroke="#60a5fa" stroke-width="2" fill="none" stroke-dasharray="4 3" opacity="0.5"/>
+            <text x="194" y="136" font-family="'DM Sans',sans-serif" font-size="11" fill="#60a5fa" text-anchor="middle" opacity="0.7">30 SECONDS</text>
+          </svg>
+        </div>
+
+        <div class="headline">NAME THE COUNTRIES!</div>
+
+        <div class="rules-block">
+          <div class="rule-row">
+            <span class="rule-icon">🔤</span>
+            <span class="rule-text">A <strong>random letter</strong> is revealed on screen</span>
+          </div>
+          <div class="rule-row">
+            <span class="rule-icon">⏱️</span>
+            <span class="rule-text">Name as many countries starting with that letter as you can in <strong>30 seconds</strong></span>
+          </div>
+          <div class="rule-row">
+            <span class="rule-icon">🎯</span>
+            <span class="rule-text"><strong>Guessers predict</strong> how many countries the player will name</span>
+          </div>
+        </div>
+
+        <div class="prize-banner">
+          <div class="prize-left">
+            <span class="prize-label">🏆 Closest guesser wins</span>
+            <span class="prize-text">The crowd takes the prize — not the player!</span>
+          </div>
+          <div class="prize-amount">₹100</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ CARD 3 — BALL BOUNCE ON BAT ══ -->
+    <div class="card" style="--card-accent:#ff6b35;">
+      <div class="card-inner">
+        <div class="card-num"><span style="background:#ff6b35;">3</span> STUNT 03 OF 04</div>
+
+        <div class="icon-zone">
+          <svg class="stunt-icon" width="280" height="140" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- bat (paddle) -->
+            <rect x="20" y="55" width="68" height="42" rx="8" fill="#1c1c27" stroke="#ff6b35" stroke-width="2"/>
+            <rect x="50" y="97" width="10" height="32" rx="4" fill="#ff6b35" opacity="0.8"/>
+            <!-- grip lines -->
+            <line x1="32" y1="68" x2="76" y2="68" stroke="#ff6b35" stroke-width="1.5" opacity="0.4"/>
+            <line x1="32" y1="76" x2="76" y2="76" stroke="#ff6b35" stroke-width="1.5" opacity="0.4"/>
+            <line x1="32" y1="84" x2="76" y2="84" stroke="#ff6b35" stroke-width="1.5" opacity="0.4"/>
+            <!-- sweet spot -->
+            <circle cx="54" cy="76" r="10" fill="none" stroke="#ff6b35" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
+
+            <!-- bounce arcs -->
+            <path d="M54 55 Q80 15 120 40 Q155 10 185 40 Q215 10 240 35" stroke="#ff6b35" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.9"/>
+
+            <!-- balls at bounce points -->
+            <circle cx="54" cy="55" r="9" fill="#ff6b35"/>
+            <circle cx="120" cy="40" r="7" fill="#ff6b35" opacity="0.7"/>
+            <circle cx="185" cy="40" r="5" fill="#ff6b35" opacity="0.45"/>
+            <circle cx="240" cy="35" r="4" fill="#ff6b35" opacity="0.25"/>
+
+            <!-- count badges -->
+            <rect x="108" y="14" width="24" height="18" rx="4" fill="#ff6b35" opacity="0.15" stroke="#ff6b35" stroke-width="1"/>
+            <text x="120" y="27" font-family="'Bebas Neue',sans-serif" font-size="13" fill="#ff6b35" text-anchor="middle">2</text>
+            <rect x="173" y="14" width="24" height="18" rx="4" fill="#ff6b35" opacity="0.15" stroke="#ff6b35" stroke-width="1"/>
+            <text x="185" y="27" font-family="'Bebas Neue',sans-serif" font-size="13" fill="#ff6b35" text-anchor="middle">3</text>
+            <text x="252" y="25" font-family="'Bebas Neue',sans-serif" font-size="18" fill="#ff6b35" opacity="0.6">…</text>
+
+            <!-- question mark bubble -->
+            <circle cx="54" cy="115" r="18" fill="#1c1c27" stroke="#ff6b35" stroke-width="1.5"/>
+            <text x="54" y="122" font-family="'Bebas Neue',sans-serif" font-size="22" fill="#ff6b35" text-anchor="middle">?</text>
+          </svg>
+        </div>
+
+        <div class="headline">HOW MANY BOUNCES?</div>
+
+        <div class="rules-block">
+          <div class="rule-row">
+            <span class="rule-icon">🏓</span>
+            <span class="rule-text">Bounce a ball <strong>continuously on a bat</strong> — keep it going!</span>
+          </div>
+          <div class="rule-row">
+            <span class="rule-icon">🔢</span>
+            <span class="rule-text">Total <strong>bounce count</strong> is tracked</span>
+          </div>
+          <div class="rule-row">
+            <span class="rule-icon">🎯</span>
+            <span class="rule-text"><strong>Guessers predict</strong> the total bounce count <em>before</em> the player starts</span>
+          </div>
+        </div>
+
+        <div class="prize-banner">
+          <div class="prize-left">
+            <span class="prize-label">🏆 Closest guesser wins</span>
+            <span class="prize-text">The crowd takes the prize — not the player!</span>
+          </div>
+          <div class="prize-amount">₹100</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ CARD 4 — BOUNCE & CATCH ══ -->
+    <div class="card" style="--card-accent:#4ade80;">
+      <div class="card-inner">
+        <div class="card-num"><span style="background:#4ade80;">4</span> STUNT 04 OF 04</div>
+
+        <div class="icon-zone">
+          <svg class="stunt-icon" width="280" height="140" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- table -->
+            <rect x="20" y="98" width="240" height="10" rx="3" fill="#1c1c27" stroke="#4ade80" stroke-width="1.5"/>
+            <rect x="30" y="108" width="8" height="24" rx="2" fill="#4ade80" opacity="0.4"/>
+            <rect x="242" y="108" width="8" height="24" rx="2" fill="#4ade80" opacity="0.4"/>
+
+            <!-- bounce arc: ball off table to cup -->
+            <path d="M70 97 Q70 40 160 40 Q210 40 220 60" stroke="#4ade80" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-dasharray="6 4"/>
+
+            <!-- ball on table -->
+            <circle cx="70" cy="88" r="10" fill="#4ade80"/>
+            <circle cx="70" cy="88" r="5" fill="#13131a" opacity="0.3"/>
+
+            <!-- ball in flight (ghost) -->
+            <circle cx="130" cy="52" r="7" fill="#4ade80" opacity="0.35"/>
+
+            <!-- cup -->
+            <path d="M208 60 L200 100 L240 100 L232 60 Z" fill="#1c1c27" stroke="#4ade80" stroke-width="2"/>
+            <!-- cup opening -->
+            <ellipse cx="220" cy="60" rx="12" ry="4" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+            <!-- ball caught in cup -->
+            <circle cx="220" cy="72" r="8" fill="#4ade80" opacity="0.8"/>
+
+            <!-- catch count x marks -->
+            <text x="35" y="75" font-family="'Bebas Neue',sans-serif" font-size="13" fill="#4ade80" opacity="0.5">×1</text>
+            <text x="55" y="55" font-family="'Bebas Neue',sans-serif" font-size="13" fill="#4ade80" opacity="0.5">×2</text>
+            <text x="100" y="38" font-family="'Bebas Neue',sans-serif" font-size="13" fill="#4ade80" opacity="0.5">×3</text>
+
+            <!-- question bubble -->
+            <circle cx="165" cy="115" r="18" fill="#13131a" stroke="#4ade80" stroke-width="1.5"/>
+            <text x="165" y="122" font-family="'Bebas Neue',sans-serif" font-size="22" fill="#4ade80" text-anchor="middle">?</text>
+          </svg>
+        </div>
+
+        <div class="headline">BOUNCE & CATCH!</div>
+
+        <div class="rules-block">
+          <div class="rule-row">
+            <span class="rule-icon">🏀</span>
+            <span class="rule-text">Bounce a plastic ball <strong>off the table</strong> and catch it in a cup</span>
+          </div>
+          <div class="rule-row">
+            <span class="rule-icon">⏱️</span>
+            <span class="rule-text">As many catches as possible within the <strong>time limit</strong></span>
+          </div>
+          <div class="rule-row">
+            <span class="rule-icon">🎯</span>
+            <span class="rule-text"><strong>Guessers predict</strong> how many catches the player will make</span>
+          </div>
+        </div>
+
+        <div class="prize-banner">
+          <div class="prize-left">
+            <span class="prize-label">🏆 Closest guesser wins</span>
+            <span class="prize-text">The crowd takes the prize — not the player!</span>
+          </div>
+          <div class="prize-amount">₹100</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /cards-track -->
+</div><!-- /carousel -->
+
+<!-- Navigation -->
+<nav class="nav" aria-label="Card navigation">
+  <button class="nav-arrow" id="prevBtn" onclick="go(-1)" aria-label="Previous" disabled>&#8592;</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-arrow" id="nextBtn" onclick="go(1)" aria-label="Next">&#8594;</button>
+</nav>
+
+<script>
+const track = document.getElementById('track');
+const dotsEl = document.getElementById('dots');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const total = 4;
+let current = 0;
+
+// build dots
+for(let i=0;i<total;i++){
+  const d = document.createElement('div');
+  d.className = 'dot' + (i===0?' active':'');
+  d.setAttribute('aria-label','Card '+(i+1));
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+}
+
+function goTo(n){
+  current = Math.max(0, Math.min(total-1, n));
+  track.style.transform = `translateX(-${current * 100}vw)`;
+  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i===current));
+  prevBtn.disabled = current === 0;
+  nextBtn.disabled = current === total-1;
+}
+
+function go(dir){ goTo(current+dir); }
+
+// keyboard nav
+document.addEventListener('keydown', e => {
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') go(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp') go(-1);
+});
+
+// swipe support for iPad
+let tx=0;
+document.addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; }, {passive:true});
+document.addEventListener('touchend', e=>{
+  const dx = e.changedTouches[0].clientX - tx;
+  if(Math.abs(dx)>50) go(dx<0?1:-1);
+}, {passive:true});
+</script>
+</body>
+</html>
